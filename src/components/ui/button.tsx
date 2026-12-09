@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ButtonProps = {
@@ -58,6 +59,6 @@ export function Button({
 const styles = StyleSheet.create({
   label: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily: Montserrat.semibold,
   },
 });

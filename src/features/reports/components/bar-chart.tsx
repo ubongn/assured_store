@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatMoney, shortDayLabel } from '@/domain';
-import { Fonts } from '@/constants/theme';
+import { Montserrat } from '@/constants/theme';
 
 export type BarDatum = {
   /** "YYYY-MM-DD" */
@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
     textAlign: 'right',
     marginBottom: 4,
+    fontFamily: Montserrat.regular,
   },
   row: {
     flexDirection: 'row',
@@ -81,6 +82,6 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 10,
     marginTop: 4,
-    fontFamily: Fonts.sans,
+    fontFamily: Montserrat.regular,
   },
 });

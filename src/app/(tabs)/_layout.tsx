@@ -1,6 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useSession } from '@/store/session';
 
@@ -25,7 +26,7 @@ export default function TabsLayout() {
         headerShown: true,
         headerShadowVisible: false,
         headerStyle: { backgroundColor: theme.background },
-        headerTitleStyle: { color: theme.text, fontWeight: '600' },
+        headerTitleStyle: { color: theme.text, fontFamily: Montserrat.semibold },
         tabBarStyle: { backgroundColor: theme.background },
         tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: theme.textSecondary,

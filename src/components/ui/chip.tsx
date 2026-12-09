@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type ChipProps = {
@@ -27,8 +28,10 @@ export function Chip({ label, active = false, onPress, className }: ChipProps) {
       }}>
       <ThemedText
         type="small"
-        className="font-semibold"
-        style={{ color: active ? theme.primaryText : theme.text }}>
+        style={{
+          color: active ? theme.primaryText : theme.text,
+          fontFamily: Montserrat.semibold,
+        }}>
         {label}
       </ThemedText>
     </Pressable>

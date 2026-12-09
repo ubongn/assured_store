@@ -6,6 +6,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useSession } from '@/store/session';
 import { useLoadDemoData } from './use-load-demo-data';
@@ -47,7 +48,10 @@ export function MoreScreen() {
           <View
             className="rounded-full px-3 py-1"
             style={{ backgroundColor: theme.backgroundElement }}>
-            <ThemedText type="small" themeColor="primary" className="font-semibold">
+            <ThemedText
+              type="small"
+              themeColor="primary"
+              style={{ fontFamily: Montserrat.semibold }}>
               {roleLabel}
             </ThemedText>
           </View>

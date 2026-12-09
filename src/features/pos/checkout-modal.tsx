@@ -19,6 +19,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Chip } from '@/components/ui/chip';
 import { TextField } from '@/components/ui/text-field';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useSession } from '@/store/session';
 
@@ -162,8 +163,8 @@ export function CheckoutModal({ visible, onClose }: Props) {
                 </View>
 
                 <Text
-                  className="text-4xl font-bold"
-                  style={{ color: theme.text }}>
+                  className="text-4xl"
+                  style={{ color: theme.text, fontFamily: Montserrat.bold }}>
                   {formatMoney(receipt.sale.totalMinor)}
                 </Text>
 
@@ -188,7 +189,9 @@ export function CheckoutModal({ visible, onClose }: Props) {
                   <ThemedText type="small" themeColor="textSecondary">
                     Amount due
                   </ThemedText>
-                  <Text className="text-[34px] font-bold leading-10" style={{ color: theme.primary }}>
+                  <Text
+                    className="text-[34px] leading-10"
+                    style={{ color: theme.primary, fontFamily: Montserrat.bold }}>
                     {formatMoney(total)}
                   </Text>
                 </View>

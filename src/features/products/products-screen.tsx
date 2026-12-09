@@ -10,6 +10,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
 import { TabBar, type TabItem } from '@/components/ui/tab-bar';
 import { TextField } from '@/components/ui/text-field';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLoadDemoData } from '@/features/settings/use-load-demo-data';
 
@@ -198,8 +199,10 @@ function ProductRow({ product, onPress }: { product: Product; onPress: () => voi
         style={{ backgroundColor: isLow ? theme.danger : theme.backgroundElement }}>
         <ThemedText
           type="small"
-          className="font-bold"
-          style={{ color: isLow ? theme.primaryText : isOut ? theme.danger : theme.text }}>
+          style={{
+            color: isLow ? theme.primaryText : isOut ? theme.danger : theme.text,
+            fontFamily: Montserrat.bold,
+          }}>
           {isOut ? 'Out' : `${product.quantity} ${product.unit}`}
         </ThemedText>
       </View>

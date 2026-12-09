@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getRepositories } from '@/data';
 import { ThemedText } from '@/components/themed-text';
+import { Montserrat } from '@/constants/theme';
 import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
 import { Spacing } from '@/constants/theme';
@@ -190,7 +191,7 @@ const styles = StyleSheet.create({
   },
   topTitle: {
     color: '#fff',
-    fontWeight: '600',
+    fontFamily: Montserrat.semibold,
     fontSize: 16,
   },
   frameArea: {

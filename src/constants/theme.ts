@@ -66,6 +66,20 @@ export const Fonts = Platform.select({
   },
 });
 
+/**
+ * Montserrat — the app typeface. Loaded at startup in the root layout.
+ *
+ * The family name encodes the weight (`Montserrat_700Bold`), so set
+ * `fontFamily` and *not* `fontWeight`: combining a custom family with a bold
+ * weight makes Android synthesize a faux-bold on top of the real bold file.
+ */
+export const Montserrat = {
+  regular: 'Montserrat_400Regular',
+  medium: 'Montserrat_500Medium',
+  semibold: 'Montserrat_600SemiBold',
+  bold: 'Montserrat_700Bold',
+} as const;
+
 export const Spacing = {
   half: 2,
   one: 4,

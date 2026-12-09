@@ -10,6 +10,7 @@ import { formatMoney, type Product } from '@/domain';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { TabBar } from '@/components/ui/tab-bar';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { BarChart } from './components/bar-chart';
 
@@ -156,8 +157,10 @@ export function ReportsScreen() {
                     }}>
                     <ThemedText
                       type="small"
-                      className="font-bold"
-                      style={{ color: index === 0 ? theme.primaryText : theme.textSecondary }}>
+                      style={{
+                        color: index === 0 ? theme.primaryText : theme.textSecondary,
+                        fontFamily: Montserrat.bold,
+                      }}>
                       {index + 1}
                     </ThemedText>
                   </View>
@@ -169,7 +172,10 @@ export function ReportsScreen() {
                       {product.quantitySold} sold · {formatMoney(product.revenueMinor)}
                     </ThemedText>
                   </View>
-                  <ThemedText type="small" themeColor="success" className="font-bold">
+                  <ThemedText
+                    type="small"
+                    themeColor="success"
+                    style={{ fontFamily: Montserrat.bold }}>
                     +{formatMoney(product.profitMinor)}
                   </ThemedText>
                 </View>
@@ -258,10 +264,10 @@ function StatCard({
           {label}
         </ThemedText>
         <Text
-          className="text-xl font-bold"
+          className="text-xl"
           numberOfLines={1}
           adjustsFontSizeToFit
-          style={{ color: valueColor ?? theme.text }}>
+          style={{ color: valueColor ?? theme.text, fontFamily: Montserrat.bold }}>
           {value}
         </Text>
       </View>

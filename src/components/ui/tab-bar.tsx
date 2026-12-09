@@ -2,6 +2,7 @@ import { Animated, Pressable, ScrollView, View } from 'react-native';
 import { useEffect, useRef } from 'react';
 
 import { ThemedText } from '@/components/themed-text';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type TabItem = {
@@ -80,7 +81,7 @@ export function TabBar({ tabs, value, onChange, className }: Props) {
                 style={{
                   color: active ? theme.primary : theme.textSecondary,
                   // `style` beats className in NativeWind, so weight lives here.
-                  fontWeight: active ? '700' : '500',
+                  fontFamily: active ? Montserrat.bold : Montserrat.medium,
                 }}>
                 {tab.label}
               </ThemedText>

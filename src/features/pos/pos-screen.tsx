@@ -10,6 +10,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
 import { TextField } from '@/components/ui/text-field';
+import { Montserrat } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useLoadDemoData } from '@/features/settings/use-load-demo-data';
 import { CheckoutModal } from './checkout-modal';
@@ -178,8 +179,8 @@ export function PosScreen() {
                           <ThemedText type="smallBold">−</ThemedText>
                         </Pressable>
                         <Text
-                          className="w-6 text-center text-sm font-bold"
-                          style={{ color: theme.text }}>
+                          className="w-6 text-center text-sm"
+                          style={{ color: theme.text, fontFamily: Montserrat.bold }}>
                           {line.quantity}
                         </Text>
                         <Pressable
@@ -216,7 +217,9 @@ export function PosScreen() {
                 <ThemedText type="small" themeColor="textSecondary">
                   {itemCount} item{itemCount === 1 ? '' : 's'}
                 </ThemedText>
-                <Text className="text-[28px] font-bold leading-9" style={{ color: theme.text }}>
+                <Text
+                  className="text-[28px] leading-9"
+                  style={{ color: theme.text, fontFamily: Montserrat.bold }}>
                   {formatMoney(subtotal)}
                 </Text>
               </View>
