@@ -33,7 +33,7 @@ export default function SetupScreen() {
     try {
       await completeSetup({ storeName, displayName, username, password });
     } catch (e) {
-      console.error('[assured] setup failed:', e);
+      console.error('Setup failed:', e);
       setError(e instanceof Error ? e.message : 'Setup failed');
     } finally {
       setBusy(false);

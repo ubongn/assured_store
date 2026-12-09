@@ -37,9 +37,6 @@ export function ProductsScreen() {
       ]);
       setProducts(items);
       setCategories(cats);
-      console.log(
-        `[assured] products: ${items.length} loaded (search="${search}" categoryId=${categoryId ?? 'none'} lowStock=${lowStockOnly})`,
-      );
     } catch (error) {
       console.error('Failed to load products', error);
     }

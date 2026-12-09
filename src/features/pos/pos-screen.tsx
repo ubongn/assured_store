@@ -34,7 +34,6 @@ export function PosScreen() {
         search: search.trim() || undefined,
       });
       setProducts(items);
-      console.log(`[assured] pos: ${items.length} products loaded`);
     } catch (error) {
       console.error('Failed to load products for POS', error);
     }

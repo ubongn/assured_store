@@ -22,7 +22,6 @@ export function useLoadDemoData() {
         {
           text: 'Load',
           onPress: () => {
-            console.log('[assured] seed: button tapped by', user.username);
             void (async () => {
               try {
                 const result = await loadDemoData(user.id);
@@ -37,7 +36,7 @@ export function useLoadDemoData() {
                 );
                 Alert.alert('Demo data loaded', parts.join(', ') + '.');
               } catch (error) {
-                console.error('[assured] seed failed:', error);
+                console.error('Failed to load demo data:', error);
                 Alert.alert(
                   'Failed',
                   error instanceof Error ? error.message : 'Could not load demo data',

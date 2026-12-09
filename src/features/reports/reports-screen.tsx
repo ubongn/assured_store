@@ -71,9 +71,6 @@ export function ReportsScreen() {
       setRevenue(nextRevenue);
       setTopProducts(nextTop);
       setLowStock(nextLow);
-      console.log(
-        `[assured] reports: ${period} revenue=${nextSummary.totalRevenueMinor} sales=${nextSummary.salesCount}`,
-      );
     } catch (error) {
       console.error('Failed to load reports', error);
     }

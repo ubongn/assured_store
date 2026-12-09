@@ -126,7 +126,6 @@ function isoAt(daysAgo: number, hour: number, minute: number): string {
 
 export async function loadDemoData(userId: UUID): Promise<SeedResult> {
   const repos = getRepositories();
-  console.log('[assured] seed: started');
 
   // 1. Categories (skip names that already exist).
   const existingCategories = await repos.products.listCategories();
@@ -165,9 +164,6 @@ export async function loadDemoData(userId: UUID): Promise<SeedResult> {
   // 3. Sales history — only when there is none yet, so we never pollute
   //    real transactions with demo data.
   const existingSales = await repos.sales.list();
-  console.log(
-    `[assured] seed: categories +${categoriesCreated}, products +${productsCreated}, existing sales=${existingSales.length}`,
-  );
   if (existingSales.length > 0) {
     return { categoriesCreated, productsCreated, salesCreated: 0, salesSkipped: true };
   }
@@ -224,9 +220,7 @@ export async function loadDemoData(userId: UUID): Promise<SeedResult> {
     salesCreated += 1;
   }
 
-  console.log(`[assured] seed: created ${salesCreated} backdated sales`);
-  return { categoriesCreated, productsCreated, salesCreated, salesSkipped: false };
-}
+  return { categoriesCreated, productsCreated, salesCreated, salesSkipped: false };}
 
 /** Rewrites the timestamps of a demo sale (sale + items + movements). */
 async function backdateSale(saleId: UUID, ts: string): Promise<void> {

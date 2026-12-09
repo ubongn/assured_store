@@ -95,7 +95,6 @@ export class SqliteAuthRepository implements AuthRepository {
       [username],
     );
     if (!userRow) {
-      console.log(`[assured] login: no user row for "${username}"`);
       return null;
     }
 
@@ -104,12 +103,10 @@ export class SqliteAuthRepository implements AuthRepository {
       [userRow.id],
     );
     if (!credential) {
-      console.log(`[assured] login: user ${userRow.id} exists but has NO credential row`);
       return null;
     }
 
     const valid = await verifyPassword(password, credential.password_hash);
-    console.log(`[assured] login: hash check for ${userRow.id} → ${valid}`);
     return valid ? toUser(userRow) : null;
   }
 
@@ -126,6 +123,5 @@ export class SqliteAuthRepository implements AuthRepository {
          updated_at = excluded.updated_at`,
       [userId, hash, ts],
     );
-    console.log(`[assured] setPassword: saved credential for ${userId}`);
   }
 }

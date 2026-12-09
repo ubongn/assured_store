@@ -178,7 +178,7 @@ export async function shareReceiptPdf(detail: SaleDetail): Promise<void> {
       await Sharing.shareAsync(target, options);
       return;
     } catch (error) {
-      console.warn('[assured] sharing the documents copy failed:', error);
+      console.warn('Sharing the documents copy failed:', error);
     }
   }
 
@@ -187,7 +187,7 @@ export async function shareReceiptPdf(detail: SaleDetail): Promise<void> {
     await Sharing.shareAsync(printed.uri, options);
     return;
   } catch (error) {
-    console.warn('[assured] sharing the temp PDF failed:', error);
+    console.warn('Sharing the temp PDF failed:', error);
   }
 
   throw new Error('Could not share the receipt PDF — try Print instead.');

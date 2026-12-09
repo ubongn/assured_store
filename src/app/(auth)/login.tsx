@@ -33,7 +33,7 @@ export default function LoginScreen() {
     try {
       await signIn(username, password);
     } catch (e) {
-      console.error('[assured] sign-in failed:', e);
+      console.error('Sign-in failed:', e);
       setError(e instanceof Error ? e.message : 'Sign in failed');
     } finally {
       setBusy(false);

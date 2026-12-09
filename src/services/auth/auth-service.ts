@@ -22,16 +22,12 @@ export async function loadSession(): Promise<SessionSnapshot> {
 
   const userCount = await repos.users.count();
   if (userCount === 0) {
-    console.log('[assured] loadSession: no users found → first-run setup');
     return { needsSetup: true, user: null };
   }
 
   const lastUserId = await getSetting(SettingKeys.lastUserId);
   const user = lastUserId ? await repos.users.getById(lastUserId) : null;
 
-  console.log(
-    `[assured] loadSession: users=${userCount} lastUserId=${lastUserId || 'none'} restored=${user?.username ?? 'none'}`,
-  );
   return { needsSetup: false, user };
 }
 
@@ -64,14 +60,10 @@ export async function createAdmin(input: AdminSetupInput): Promise<User> {
     displayName: input.displayName.trim() || username,
     role: 'admin',
   });
-  console.log(`[assured] setup: user created ${user.id}`);
-
   await repos.auth.setPassword(user.id, input.password);
-  console.log('[assured] setup: password saved');
 
   await setSetting('store_name', input.storeName.trim());
   await setSetting(SettingKeys.lastUserId, user.id);
-  console.log('[assured] setup: complete');
 
   return user;
 }
